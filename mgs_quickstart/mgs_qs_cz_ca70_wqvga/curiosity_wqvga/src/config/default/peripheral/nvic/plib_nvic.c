@@ -63,6 +63,8 @@ void NVIC_Initialize( void )
     NVIC_EnableIRQ(TWIHS0_IRQn);
     NVIC_SetPriority(TC0_CH0_IRQn, 7);
     NVIC_EnableIRQ(TC0_CH0_IRQn);
+    NVIC_SetPriority(TC2_CH0_IRQn, 7);
+    NVIC_EnableIRQ(TC2_CH0_IRQn);
     NVIC_SetPriority(TC2_CH1_IRQn, 7);
     NVIC_EnableIRQ(TC2_CH1_IRQn);
     NVIC_SetPriority(XDMAC_IRQn, 7);

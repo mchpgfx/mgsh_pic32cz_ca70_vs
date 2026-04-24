@@ -105,5 +105,5 @@ void CLOCK_Initialize( void )
 
     /* Enable Peripheral Clock */
     PMC_REGS->PMC_PCER0=0x8b1e00U;
-    PMC_REGS->PMC_PCER1=0x4010000U;
+    PMC_REGS->PMC_PCER1=0x4018000U;
 }

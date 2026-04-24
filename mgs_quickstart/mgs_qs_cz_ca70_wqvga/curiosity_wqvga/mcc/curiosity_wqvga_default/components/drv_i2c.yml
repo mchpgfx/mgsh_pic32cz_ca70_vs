@@ -1,6 +1,6 @@
 configVersion: 1.0.0
 componentName: drv_i2c
-coreVersion: 5.8.4
+coreVersion: 5.9.0
 device: PIC32CZ2051CA70144
 library: []
 dependency:
@@ -11,7 +11,7 @@ dependency:
 - dependencyPackage: ''
   name: core
   type: package
-  version: v3.16.0
+  version: v3.16.2
 customDataClassName: com.microchip.utils_mh3.utils.persistence.CustomModuleData
 data:
   attachments: {}
@@ -22,8 +22,8 @@ data:
     - children:
       - attributes:
           id: drv_i2c
-          x: '376'
-          y: '259'
+          x: '717'
+          y: '166'
         type: ElementPosition
       type: ElementPositions
     type: ComponentGraph

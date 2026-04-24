@@ -1,6 +1,6 @@
 configVersion: 1.0.0
 componentName: core
-coreVersion: 5.8.4
+coreVersion: 5.9.0
 device: PIC32CZ2051CA70144
 library: []
 dependency:
@@ -1526,7 +1526,7 @@ data:
       - children:
         - attributes:
             id: core
-            value: '67174400'
+            value: '67207168'
           type: Dynamic
         type: Values
       type: Hex
@@ -6883,6 +6883,105 @@ data:
           type: User
         type: Values
       type: Combo
+    TC2_CH0_CLOCK_FREQUENCY:
+      attributes:
+        id: TC2_CH0_CLOCK_FREQUENCY
+      children:
+      - children:
+        - attributes:
+            id: core
+            value: '150000000'
+          type: Dynamic
+        type: Values
+      type: Integer
+    TC2_CHANNEL0_CLOCK_ENABLE:
+      attributes:
+        id: TC2_CHANNEL0_CLOCK_ENABLE
+      children:
+      - children:
+        - attributes:
+            id: tc2
+            value: 'true'
+          type: Dynamic
+        type: Values
+      type: Boolean
+    TC2_CH0_INTERRUPT_ENABLE_UPDATE:
+      attributes:
+        id: TC2_CH0_INTERRUPT_ENABLE_UPDATE
+      children:
+      - children:
+        - attributes:
+            id: core
+            value: 'false'
+          type: Dynamic
+        type: Values
+      type: Boolean
+    NVIC_47_0_ENABLE:
+      attributes:
+        id: NVIC_47_0_ENABLE
+      children:
+      - children:
+        - attributes:
+            id: core
+            value: 'true'
+          type: Dynamic
+        type: Values
+      type: Boolean
+    TC2_CH0_INTERRUPT_ENABLE:
+      attributes:
+        id: TC2_CH0_INTERRUPT_ENABLE
+      children:
+      - children:
+        - attributes:
+            id: tc2
+            value: 'true'
+          type: Dynamic
+        type: Values
+      type: Boolean
+    NVIC_47_0_HANDLER:
+      attributes:
+        id: NVIC_47_0_HANDLER
+      children:
+      - children:
+        - attributes:
+            id: core
+            value: TC2_CH0_InterruptHandler
+          type: Dynamic
+        type: Values
+      type: String
+    TC2_CH0_INTERRUPT_HANDLER:
+      attributes:
+        id: TC2_CH0_INTERRUPT_HANDLER
+      children:
+      - children:
+        - attributes:
+            id: tc2
+            value: TC2_CH0_InterruptHandler
+          type: Dynamic
+        type: Values
+      type: String
+    NVIC_47_0_HANDLER_LOCK:
+      attributes:
+        id: NVIC_47_0_HANDLER_LOCK
+      children:
+      - children:
+        - attributes:
+            id: core
+            value: 'true'
+          type: Dynamic
+        type: Values
+      type: Boolean
+    TC2_CH0_INTERRUPT_HANDLER_LOCK:
+      attributes:
+        id: TC2_CH0_INTERRUPT_HANDLER_LOCK
+      children:
+      - children:
+        - attributes:
+            id: tc2
+            value: 'true'
+          type: Dynamic
+        type: Values
+      type: Boolean
   userData:
     children:
     - attributes:

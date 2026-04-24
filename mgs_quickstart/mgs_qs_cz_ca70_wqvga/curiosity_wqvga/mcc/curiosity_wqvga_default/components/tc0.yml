@@ -1,6 +1,6 @@
 configVersion: 1.0.0
 componentName: tc0
-coreVersion: 5.8.4
+coreVersion: 5.9.0
 device: PIC32CZ2051CA70144
 library: []
 dependency:
@@ -44,8 +44,8 @@ data:
     - children:
       - attributes:
           id: tc0
-          x: '190'
-          y: '160'
+          x: '202'
+          y: '170'
         type: ElementPosition
       type: ElementPositions
     type: ComponentGraph

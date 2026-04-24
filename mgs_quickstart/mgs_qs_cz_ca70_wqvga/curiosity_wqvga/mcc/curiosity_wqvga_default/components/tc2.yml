@@ -1,6 +1,6 @@
 configVersion: 1.0.0
 componentName: tc2
-coreVersion: 5.8.4
+coreVersion: 5.9.0
 device: PIC32CZ2051CA70144
 library: []
 dependency:
@@ -44,8 +44,8 @@ data:
     - children:
       - attributes:
           id: tc2
-          x: '303'
-          y: '569'
+          x: '308'
+          y: '598'
         type: ElementPosition
       type: ElementPositions
     type: ComponentGraph
@@ -160,4 +160,36 @@ data:
           type: Dynamic
         type: Values
       type: Long
+    TC0_CLOCK_FREQ:
+      attributes:
+        id: TC0_CLOCK_FREQ
+      children:
+      - children:
+        - attributes:
+            id: tc2
+            value: '150000000'
+          type: Dynamic
+        type: Values
+      type: Integer
+    TC0_TIMER_PERIOD_COUNT:
+      attributes:
+        id: TC0_TIMER_PERIOD_COUNT
+      children:
+      - children:
+        - attributes:
+            id: tc2
+            value: '60000'
+          type: Dynamic
+        type: Values
+      type: Long
+    TC0_ENABLE:
+      attributes:
+        id: TC0_ENABLE
+      children:
+      - children:
+        - attributes:
+            value: 'true'
+          type: User
+        type: Values
+      type: Boolean
   userData: {}

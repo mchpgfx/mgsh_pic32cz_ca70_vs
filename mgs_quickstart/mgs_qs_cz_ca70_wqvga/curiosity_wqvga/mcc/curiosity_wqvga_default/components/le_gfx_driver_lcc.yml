@@ -1,6 +1,6 @@
 configVersion: 1.0.0
 componentName: le_gfx_driver_lcc
-coreVersion: 5.8.4
+coreVersion: 5.9.0
 device: PIC32CZ2051CA70144
 library: []
 dependency:
@@ -11,7 +11,7 @@ dependency:
 - dependencyPackage: ''
   name: gfx
   type: package
-  version: v3.16.3
+  version: v3.17.0
 customDataClassName: com.microchip.utils_mh3.utils.persistence.CustomModuleData
 data:
   attachments:
@@ -104,8 +104,8 @@ data:
     - children:
       - attributes:
           id: le_gfx_driver_lcc
-          x: '614'
-          y: '437'
+          x: '526'
+          y: '439'
         type: ElementPosition
       type: ElementPositions
     type: ComponentGraph
@@ -253,37 +253,4 @@ data:
           type: Dynamic
         type: Values
       type: Combo
-    TCChannel:
-      attributes:
-        id: TCChannel
-      children:
-      - children:
-        - attributes:
-            id: legato_gfx_pda_tm4301b
-            value: '1'
-          type: Dynamic
-        type: Values
-      type: Integer
-    TCChannelCompare:
-      attributes:
-        id: TCChannelCompare
-      children:
-      - children:
-        - attributes:
-            id: legato_gfx_pda_tm4301b
-            value: B
-          type: Dynamic
-        type: Values
-      type: Combo
-    TCInstance:
-      attributes:
-        id: TCInstance
-      children:
-      - children:
-        - attributes:
-            id: le_gfx_driver_lcc
-            value: '2'
-          type: Dynamic
-        type: Values
-      type: Integer
   userData: {}

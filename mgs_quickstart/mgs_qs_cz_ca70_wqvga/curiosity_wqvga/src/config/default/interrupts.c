@@ -79,7 +79,7 @@ void __attribute__((optimize("-O1"), long_call, noreturn, used))Dummy_Handler(vo
 }
 
 /* MISRAC 2023 deviation block start */
-/* MISRA C-2023 Rule 8.6 deviated 69 times.  Deviation record ID -  H3_MISRAC_2023_R_8_6_DR_1 */
+/* MISRA C-2023 Rule 8.6 deviated 68 times.  Deviation record ID -  H3_MISRAC_2023_R_8_6_DR_1 */
 /* Device vectors list dummy definition*/
 extern void SVCall_Handler             ( void ) __attribute__((weak, alias("Dummy_Handler"),noreturn));
 extern void PendSV_Handler             ( void ) __attribute__((weak, alias("Dummy_Handler"),noreturn));
@@ -128,7 +128,6 @@ extern void QSPI_Handler               ( void ) __attribute__((weak, alias("Dumm
 extern void UART2_Handler              ( void ) __attribute__((weak, alias("Dummy_Handler"),noreturn));
 extern void UART3_Handler              ( void ) __attribute__((weak, alias("Dummy_Handler"),noreturn));
 extern void UART4_Handler              ( void ) __attribute__((weak, alias("Dummy_Handler"),noreturn));
-extern void TC2_CH0_Handler            ( void ) __attribute__((weak, alias("Dummy_Handler"),noreturn));
 extern void TC2_CH2_Handler            ( void ) __attribute__((weak, alias("Dummy_Handler"),noreturn));
 extern void TC3_CH0_Handler            ( void ) __attribute__((weak, alias("Dummy_Handler"),noreturn));
 extern void TC3_CH1_Handler            ( void ) __attribute__((weak, alias("Dummy_Handler"),noreturn));
@@ -159,7 +158,7 @@ extern void GMAC_Q5_Handler            ( void ) __attribute__((weak, alias("Dumm
 
 
 /* MISRAC 2023 deviation block start */
-/* MISRA C-2023 Rule 2.8 deviated 69 times.  Deviation record ID -  H3_MISRAC_2023_R_2_8_DR_1 */
+/* MISRA C-2023 Rule 2.8 deviated 68 times.  Deviation record ID -  H3_MISRAC_2023_R_2_8_DR_1 */
 
 __attribute__ ((section(".vectors"), used))
 const H3DeviceVectors exception_table=
@@ -223,7 +222,7 @@ const H3DeviceVectors exception_table=
     .pfnUART2_Handler              = UART2_Handler,
     .pfnUART3_Handler              = UART3_Handler,
     .pfnUART4_Handler              = UART4_Handler,
-    .pfnTC2_CH0_Handler            = TC2_CH0_Handler,
+    .pfnTC2_CH0_Handler            = TC2_CH0_InterruptHandler,
     .pfnTC2_CH1_Handler            = TC2_CH1_InterruptHandler,
     .pfnTC2_CH2_Handler            = TC2_CH2_Handler,
     .pfnTC3_CH0_Handler            = TC3_CH0_Handler,

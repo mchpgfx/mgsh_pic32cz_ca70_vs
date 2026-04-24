@@ -92,6 +92,27 @@ extern "C" {
 
  
 
+
+
+void TC2_CH0_TimerInitialize (void);
+
+void TC2_CH0_TimerStart (void);
+
+void TC2_CH0_TimerStop (void);
+
+void TC2_CH0_TimerPeriodSet (uint16_t period);
+
+
+uint32_t TC2_CH0_TimerFrequencyGet (void);
+
+uint16_t TC2_CH0_TimerPeriodGet (void);
+
+uint16_t TC2_CH0_TimerCounterGet (void);
+
+void TC2_CH0_TimerCallbackRegister(TC_TIMER_CALLBACK callback, uintptr_t context);
+
+
+
  
 
 

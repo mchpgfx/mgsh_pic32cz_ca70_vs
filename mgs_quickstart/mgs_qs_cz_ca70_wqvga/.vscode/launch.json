@@ -1,0 +1,19 @@
+{
+  // Use IntelliSense to learn about possible attributes.
+  // Hover to view descriptions of existing attributes.
+  // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+  "version": "0.2.0",
+  "configurations": [
+    {
+      // Note: Properties here can override MPLAB project settings
+      "name": "Launch mgs_qs_cz_ca70_wqvga: default",
+      "type": "mplab-core-da",
+      "request": "launch",
+      "project": "mgs_qs_cz_ca70_wqvga",
+      "configuration": "default",
+      "stopOnEntry": true,
+      "preLaunchTask": "mgs_qs_cz_ca70_wqvga: default - Build",
+      "program": "${workspaceFolder}/out/mgs_qs_cz_ca70_wqvga/default.elf"
+    }
+  ]
+}

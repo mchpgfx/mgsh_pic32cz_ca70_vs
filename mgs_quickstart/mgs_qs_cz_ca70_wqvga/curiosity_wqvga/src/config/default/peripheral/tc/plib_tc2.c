@@ -60,6 +60,91 @@
 
  
 
+
+/* Callback object for channel 0 */
+static volatile TC_TIMER_CALLBACK_OBJECT TC2_CH0_CallbackObj;
+
+/* Initialize channel in timer mode */
+void TC2_CH0_TimerInitialize (void)
+{
+    /* Use peripheral clock */
+    TC2_REGS->TC_CHANNEL[0].TC_EMR = TC_EMR_NODIVCLK_Msk;
+    /* clock selection and waveform selection */
+    TC2_REGS->TC_CHANNEL[0].TC_CMR =  TC_CMR_WAVEFORM_WAVSEL_UP_RC | TC_CMR_WAVE_Msk ;
+
+    /* write period */
+    TC2_REGS->TC_CHANNEL[0].TC_RC = 60000U;
+
+
+    /* enable interrupt */
+    TC2_REGS->TC_CHANNEL[0].TC_IER = TC_IER_CPCS_Msk;
+    TC2_CH0_CallbackObj.callback_fn = NULL;
+}
+
+/* Start the timer */
+void TC2_CH0_TimerStart (void)
+{
+    TC2_REGS->TC_CHANNEL[0].TC_CCR = (TC_CCR_CLKEN_Msk | TC_CCR_SWTRG_Msk);
+}
+
+/* Stop the timer */
+void TC2_CH0_TimerStop (void)
+{
+    TC2_REGS->TC_CHANNEL[0].TC_CCR = (TC_CCR_CLKDIS_Msk);
+}
+
+uint32_t TC2_CH0_TimerFrequencyGet( void )
+{
+    return (uint32_t)(150000000UL);
+}
+
+/* Configure timer period */
+void TC2_CH0_TimerPeriodSet (uint16_t period)
+{
+    TC2_REGS->TC_CHANNEL[0].TC_RC = period;
+}
+
+
+/* Read timer period */
+uint16_t TC2_CH0_TimerPeriodGet (void)
+{
+    return (uint16_t)TC2_REGS->TC_CHANNEL[0].TC_RC;
+}
+
+/* Read timer counter value */
+uint16_t TC2_CH0_TimerCounterGet (void)
+{
+    return (uint16_t)TC2_REGS->TC_CHANNEL[0].TC_CV;
+}
+
+/* Register callback for period interrupt */
+void TC2_CH0_TimerCallbackRegister(TC_TIMER_CALLBACK callback, uintptr_t context)
+{
+    TC2_CH0_CallbackObj.callback_fn = callback;
+    TC2_CH0_CallbackObj.context = context;
+}
+
+/* Interrupt handler for Channel 0 */
+void __attribute__((used)) TC2_CH0_InterruptHandler(void)
+{
+    TC_TIMER_STATUS timer_status = (TC_TIMER_STATUS)(TC2_REGS->TC_CHANNEL[0].TC_SR & TC_TIMER_STATUS_MSK);
+
+    /* Additional temporary variable used to prevent MISRA violations (Rule 13.x) */
+    uintptr_t context = TC2_CH0_CallbackObj.context;
+
+    /* Call registered callback function */
+    if ((TC2_CH0_CallbackObj.callback_fn != NULL) && (TC_TIMER_NONE != timer_status))
+    {
+        TC2_CH0_CallbackObj.callback_fn(timer_status, context);
+    }
+}
+
+ 
+
+ 
+
+ 
+
  
  
 

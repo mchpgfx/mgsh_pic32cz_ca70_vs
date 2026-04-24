@@ -65,6 +65,7 @@ void UsageFault_Handler (void);
 void DebugMonitor_Handler (void);
 void TWIHS0_InterruptHandler (void);
 void TC0_CH0_InterruptHandler (void);
+void TC2_CH0_InterruptHandler (void);
 void TC2_CH1_InterruptHandler (void);
 void XDMAC_InterruptHandler (void);
 
